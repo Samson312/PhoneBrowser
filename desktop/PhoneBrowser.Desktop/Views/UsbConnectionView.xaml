@@ -1,0 +1,67 @@
+﻿<UserControl x:Class="PhoneBrowser.Desktop.Views.UsbConnectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PhoneBrowser.Desktop.Views.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <controls:ScreenHeader Grid.Row="0"
+            Title="Podłącz telefon kablem"
+            Subtitle="Wykonaj kolejno poniższe kroki. Aplikacja sama zauważy, gdy telefon będzie gotowy."/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="{DynamicResource ContentMaxWidth}">
+                <ItemsControl ItemsSource="{Binding Steps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource DeviceCard}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Column="0" Width="36" Height="36"
+                                          Margin="0,0,16,0" VerticalAlignment="Center">
+                                        <Ellipse Fill="{DynamicResource AccentBrush}"/>
+                                        <TextBlock Text="{Binding Number}"
+                                                   Foreground="{DynamicResource OnAccentBrush}"
+                                                   FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <TextBlock Grid.Column="1" Text="{Binding Text}"
+                                               FontSize="{DynamicResource FontSizeBody}"
+                                               TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding StatusText}" Margin="0,8,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource HeadingText}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPhoneReady}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+
+        <controls:ErrorBanner Grid.Row="2" Margin="0,16,0,0" MaxWidth="{DynamicResource ContentMaxWidth}" Message="{Binding ErrorMessage}"/>
+
+        <controls:NavigationButtons Grid.Row="3" Margin="0,16,0,0"
+            BackCommand="{Binding BackCommand}"
+            NextCommand="{Binding NextCommand}"/>
+    </Grid>
+</UserControl>

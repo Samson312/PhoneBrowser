@@ -28,6 +28,10 @@
             <views:PairingView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:UsbConnectionViewModel}">
+            <views:UsbConnectionView/>
+        </DataTemplate>
+
         <DataTemplate DataType="{x:Type vm:InitialConfigurationViewModel}">
             <views:InitialConfigurationView/>
         </DataTemplate>

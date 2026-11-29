@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 
 public partial class HomeViewModel : ViewModelBase
 {
+    private readonly TransferDraft transferDraft;
     private readonly INavigationService navigation;
     private readonly ILogger<HomeViewModel> logger;
 
@@ -16,9 +17,11 @@ public partial class HomeViewModel : ViewModelBase
 
 
     public HomeViewModel(
+        TransferDraft transferDraft,
         INavigationService navigation,
         ILogger<HomeViewModel> logger)
     {
+        this.transferDraft = transferDraft;
         this.navigation = navigation;
         this.logger = logger;
     }
@@ -30,11 +33,12 @@ public partial class HomeViewModel : ViewModelBase
         logger.LogDebug("Connection mode selected: {Mode}", mode);
     }
 
-
     [RelayCommand]
     private void Next()
     {
         logger.LogInformation("Starting new transfer in mode {Mode}", Mode);
+
+        transferDraft.SetMode(Mode);
 
         switch (Mode)
         {
@@ -42,7 +46,8 @@ public partial class HomeViewModel : ViewModelBase
                 navigation.NavigateTo<PairingViewModel>();
                 break;
             case ConnectionMode.Usb:
-                throw new NotImplementedException();
+                navigation.NavigateTo<UsbConnectionViewModel>();
+                break;
         }
     }
 }

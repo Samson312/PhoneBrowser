@@ -48,13 +48,13 @@ public partial class PhotoGalleryViewModel : ViewModelBase
     private bool CanGoNext => SelectedCount > 0;
 
     public PhotoGalleryViewModel(
-        IPhotoSourceService photoSource,
+        PhotoSourceFactory photoSourceFactory,
         TransferDraft transferDraft,
         INavigationService navigation,
         ILogger<PhotoGalleryViewModel> logger
         )
     {
-        this.photoSource = photoSource;
+        photoSource = photoSourceFactory.Create(transferDraft.Mode);
         this.navigation = navigation;
         this.logger = logger;
         this.transferDraft = transferDraft;

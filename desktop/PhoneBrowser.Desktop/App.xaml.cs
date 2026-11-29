@@ -18,6 +18,7 @@ using System.Windows.Markup;
 using PhoneBrowser.Desktop.Models;
 using PhoneBrowser.Desktop.Services.Connection;
 using PhoneBrowser.Desktop.Services.Appearance;
+using PhoneBrowser.Desktop.Services.Mtp;
 
 /// <summary>
 /// Interaction logic for App.xaml
@@ -70,6 +71,8 @@ public partial class App : Application
         services.AddSingleton<IAppearanceService, AppearanceService>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<PairedDevice>();
+        services.AddSingleton<MtpConnection>();
+        services.AddSingleton<PhotoSourceFactory>();
         services.AddSingleton<TransferDraft>();
         services.AddSingleton<INetworkService, NetworkService>();
         services.AddHttpClient();
@@ -77,11 +80,13 @@ public partial class App : Application
         services.AddTransient<IUdpDiscoveryService, UdpDiscoveryService>();
         services.AddTransient<IPairingService, PairingService>();
         services.AddTransient<IConnectionService, ConnectionService>();
-        services.AddTransient<IPhotoSourceService, HttpPhotoSourceService>();
+        services.AddTransient<HttpPhotoSourceService>();
+        services.AddTransient<MtpPhotoSourceService>();
 
         services.AddTransient<InitialConfigurationViewModel>();
         services.AddTransient<SettingsViewModel>();
         services.AddTransient<HomeViewModel>();
+        services.AddTransient<UsbConnectionViewModel>();
         services.AddTransient<PairingViewModel>();
         services.AddTransient<PhotoGalleryViewModel>();
         services.AddTransient<SaveLocationViewModel>();

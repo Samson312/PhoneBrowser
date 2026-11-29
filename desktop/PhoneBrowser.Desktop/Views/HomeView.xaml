@@ -42,7 +42,6 @@
 
                 <RadioButton Style="{StaticResource ChoiceCard}"
                      GroupName="ConnectionMode"
-                     IsEnabled="False"
                      IsChecked="{Binding Path=Mode, Mode=TwoWay,
                                  Converter={StaticResource EnumToBool},
                                  ConverterParameter={x:Static models:ConnectionMode.Usb}}">
@@ -50,8 +49,6 @@
                         <TextBlock Text="Połączenie przez kabel USB" Style="{StaticResource HeadingText}"/>
                         <TextBlock Style="{StaticResource SecondaryText}" Margin="0,0,0,6"
                            Text="Potrzebny jest kabel USB, którym podłączysz telefon do komputera. Aplikacja na telefonie nie jest wtedy wymagana."/>
-                        <TextBlock Text="Niedostępne w tej wersji" Style="{StaticResource SecondaryText}"
-                           FontWeight="SemiBold"/>
                     </StackPanel>
                 </RadioButton>
 

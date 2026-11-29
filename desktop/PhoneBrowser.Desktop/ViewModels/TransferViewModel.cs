@@ -72,12 +72,12 @@ public partial class TransferViewModel : ViewModelBase
     };
 
     public TransferViewModel(
-        IPhotoSourceService photoSource,
+        PhotoSourceFactory photoSourceFactory,
         TransferDraft transferDraft,
         INavigationService navigation,
         ILogger<TransferViewModel> logger)
     {
-        this.photoSource = photoSource;
+        photoSource = photoSourceFactory.Create(transferDraft.Mode);
         this.transferDraft = transferDraft;
         this.navigation = navigation;
         this.logger = logger;
