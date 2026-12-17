@@ -15,6 +15,7 @@ import com.phonebrowser.app.ui.home.HomeScreen
 import com.phonebrowser.app.ui.initialConfig.InitialConfigScreen
 import com.phonebrowser.app.ui.pairing.PairingScreen
 import com.phonebrowser.app.ui.permissions.PhotoPermissionScreen
+import com.phonebrowser.app.ui.settings.SettingsScreen
 import com.phonebrowser.app.viewmodels.AppViewModel
 
 @Composable
@@ -79,7 +80,13 @@ fun AppNavigation(
             )
         }
 
-        composable(Route.Home.route) { HomeScreen() }
+        composable(Route.Home.route) {
+            HomeScreen(onOpenSettings = {navController.navigate(Route.Settings.route) })
+        }
+
+        composable(Route.Settings.route){
+            SettingsScreen(onClose = {navController.popBackStack() })
+        }
 
         composable(Route.Pairing.route) {
             PairingScreen(onHandled = { navController.popBackStack() })

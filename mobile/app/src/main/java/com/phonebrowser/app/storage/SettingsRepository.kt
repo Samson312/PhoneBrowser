@@ -3,8 +3,11 @@ package com.phonebrowser.app.storage
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.phonebrowser.app.models.AppearanceLimits
+import com.phonebrowser.app.models.ColorTheme
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import com.phonebrowser.app.models.SettingsProfile
@@ -25,6 +28,8 @@ class SettingsRepository @Inject constructor(
     private object Keys{
         val DEVICE_ID = stringPreferencesKey("device_id")
         val DEVICE_NAME = stringPreferencesKey("device_name")
+        val TEXT_SCALE = floatPreferencesKey("text_scale")
+        val COLOR_THEME = stringPreferencesKey("color_theme")
     }
 
     val hasProfileFlow: Flow<Boolean> = context.dataStore.data
@@ -46,7 +51,10 @@ class SettingsRepository @Inject constructor(
         .map { prefs ->
             SettingsProfile(
                 deviceId = prefs[Keys.DEVICE_ID] ?: UUID.randomUUID().toString(),
-                deviceName = prefs[Keys.DEVICE_NAME] ?: "Telefon"
+                deviceName = prefs[Keys.DEVICE_NAME] ?: "Telefon",
+                textScale = AppearanceLimits.clamp(prefs[Keys.TEXT_SCALE] ?: AppearanceLimits.MinScale),
+                colorTheme = ColorTheme.entries.firstOrNull { it.name == prefs[Keys.COLOR_THEME] }
+                    ?: ColorTheme.Dark
             )
         }
 
@@ -61,6 +69,23 @@ class SettingsRepository @Inject constructor(
             Timber.i("Saved device name")
         } catch (e: IOException) {
             Timber.e(e, "Failed to save device name to DataStore")
+            throw e
+        }
+    }
+
+    suspend fun saveSettings(name: String, textScale: Float, colorTheme: ColorTheme) {
+        try {
+            context.dataStore.edit { prefs ->
+                if (prefs[Keys.DEVICE_ID] == null) {
+                    prefs[Keys.DEVICE_ID] = UUID.randomUUID().toString()
+                }
+                prefs[Keys.DEVICE_NAME] = name
+                prefs[Keys.TEXT_SCALE] = textScale
+                prefs[Keys.COLOR_THEME] = colorTheme.name
+            }
+            Timber.i("Saved settings")
+        } catch (e: IOException) {
+            Timber.e(e, "Failed to save settings to DataStore")
             throw e
         }
     }
