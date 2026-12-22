@@ -18,47 +18,14 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Device.DeviceName}" Style="{StaticResource CardNameText}"/>
-                        <TextBlock>
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock" BasedOn="{StaticResource StatusText}">
-                                    <Setter Property="Text" Value="Sprawdzanie…"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:KnownDeviceStatus.Available}">
-                                            <Setter Property="Text" Value="Dostępny"/>
-                                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:KnownDeviceStatus.Unreachable}">
-                                            <Setter Property="Text" Value="Nie odpowiada"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:KnownDeviceStatus.Connected}">
-                                            <Setter Property="Text" Value="Połączono"/>
-                                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </StackPanel>
+                    <TextBlock Grid.Column="0" Text="{Binding Device.DeviceName}"
+           Style="{StaticResource CardNameText}"/>
 
                     <Button x:Name="ConnectButton" Grid.Column="1" Content="Połącz"
-                            MinWidth="130"
-                            Command="{Binding DataContext.ConnectCommand,
-                                      RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                            CommandParameter="{Binding Device}">
-                        <Button.Style>
-                            <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-                                <Setter Property="IsEnabled" Value="False" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:KnownDeviceStatus.Available}">
-                                        <Setter Property="IsEnabled" Value="True"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                        
-                    </Button>
+        Style="{StaticResource PrimaryButton}" MinWidth="130"
+        Command="{Binding DataContext.ConnectCommand,
+                  RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+        CommandParameter="{Binding Device}"/>
 
                     <Button x:Name="DisconnectButton" Grid.Column="1" Content="Rozłącz"
                             MinWidth="130" Visibility="Collapsed"
@@ -86,7 +53,7 @@
 
                     <TextBlock Text="{Binding DeviceName}" Style="{StaticResource CardNameText}"/>
 
-                    <Button Grid.Column="1" Content="Paruj"
+                    <Button Grid.Column="1" Content="Połącz"
                             Style="{StaticResource PrimaryButton}" MinWidth="130"
                             Command="{Binding DataContext.PairCommand,
                                       RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -94,14 +61,6 @@
                 </Grid>
             </Border>
         </DataTemplate>
-
-        <Style x:Key="HideWhenEmpty" TargetType="StackPanel">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="0">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
 
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
@@ -126,45 +85,87 @@
             </Grid.RowDefinitions>
 
             <controls:ScreenHeader Grid.Row="0"
-                Title="Szukam telefonów w pobliżu…"
-                Subtitle="Otwórz aplikację na telefonie i upewnij się, że jest w tej samej sieci Wi-Fi."/>
+                Title="Połącz telefon przez Wi-Fi"/>
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="{DynamicResource ContentMaxWidth}">
-                    <controls:ErrorBanner Margin="0,16,0,0" Message="{Binding ErrorMessage}"/>
-                    <StackPanel Style="{StaticResource HideWhenEmpty}"
-                Tag="{Binding DeviceList.KnownDevices.Count}">
-                        <TextBlock Text="Ostatnio połączone" Style="{StaticResource SectionText}"/>
-                        <ItemsControl ItemsSource="{Binding DeviceList.KnownDevices}"
-                      ItemTemplate="{StaticResource KnownDeviceTemplate}"/>
-                    </StackPanel>
 
-                    <StackPanel Style="{StaticResource HideWhenEmpty}"
-                Tag="{Binding DeviceList.NewDevices.Count}"
-                Margin="0,8,0,0">
-                        <TextBlock Text="Nowe urządzenia" Style="{StaticResource SectionText}" Margin="0,0,0,8"/>
-                        <ItemsControl ItemsSource="{Binding DeviceList.NewDevices}"
-                      ItemTemplate="{StaticResource NewDeviceTemplate}"/>
-                    </StackPanel>
+                    <!-- One card for all steps leaves more room for the device list -->
+                    <Border Style="{StaticResource DeviceCard}" Margin="0,0,0,16">
+                        <ItemsControl ItemsSource="{Binding Steps}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="Na razie nie znaleziono żadnego telefonu. Sprawdzam sieć…">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource HeadingText}">
-                                <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Grid Width="36" Height="36" Margin="0,0,16,0" VerticalAlignment="Center">
+                                            <Ellipse Fill="{DynamicResource AccentBrush}"/>
+                                            <TextBlock Text="{Binding Number}"
+                                           Foreground="{DynamicResource OnAccentBrush}"
+                                           FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Grid>
+
+                                        <TextBlock Grid.Column="1" Text="{Binding Text}"
+                                       FontSize="{DynamicResource FontSizeBody}"
+                                       TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding DeviceList.KnownDevices}"
+                      ItemTemplate="{StaticResource KnownDeviceTemplate}"
+                      Visibility="{Binding IsKnownDevicesListVisible, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl.ItemContainerStyle>
+                            <!-- Hides single items without rebuilding the whole list -->
+                            <Style TargetType="ContentPresenter">
                                 <Style.Triggers>
-                                    <MultiDataTrigger>
-                                        <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding DeviceList.KnownDevices.Count}" Value="0"/>
-                                            <Condition Binding="{Binding DeviceList.NewDevices.Count}" Value="0"/>
-                                        </MultiDataTrigger.Conditions>
-                                        <Setter Property="Visibility" Value="Visible"/>
-                                    </MultiDataTrigger>
+                                    <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:KnownDeviceStatus.Checking}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:KnownDeviceStatus.Unreachable}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
+                        </ItemsControl.ItemContainerStyle>
+                    </ItemsControl>
+
+                    <!-- Newly discovered devices -->
+                    <ItemsControl ItemsSource="{Binding DeviceList.NewDevices}"
+                      ItemTemplate="{StaticResource NewDeviceTemplate}"
+                      Margin="0,8,0,0"
+                      Visibility="{Binding IsNewDevicesListVisible, Converter={StaticResource BoolToVis}}"/>
                 </StackPanel>
             </ScrollViewer>
+
+            <!-- Outside the ScrollViewer, so the status is always visible -->
+            <StackPanel Grid.Row="2" MaxWidth="{DynamicResource ContentMaxWidth}" Margin="0,16,0,0">
+                <TextBlock Text="{Binding StatusText}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource HeadingText}">
+                            <Setter Property="Margin" Value="0"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <TextBlock Text="Aby wybrać inny telefon, kliknij „Rozłącz”."
+               Style="{StaticResource SecondaryText}" TextAlignment="Center"
+               Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}"/>
+
+                <controls:ErrorBanner Margin="0,8,0,0" Message="{Binding ErrorMessage}"/>
+                <controls:ErrorBanner Margin="0,8,0,0" Message="{Binding SearchHint}"/>
+            </StackPanel>
 
             <controls:NavigationButtons Grid.Row="3" Margin="0,16,0,0"
                 BackCommand="{Binding BackCommand}"

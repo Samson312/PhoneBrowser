@@ -5,38 +5,48 @@
 
     <UserControl.Style>
         <Style TargetType="UserControl">
+            <Setter Property="Visibility" Value="Visible"/>
             <Style.Triggers>
-                <DataTrigger Binding="{Binding Message, RelativeSource={RelativeSource Self}}" Value="{x:Null}">
+                <DataTrigger Binding="{Binding Message, ElementName=root}"
+                             Value="{x:Null}">
                     <Setter Property="Visibility" Value="Collapsed"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
     </UserControl.Style>
-    
-    <Border Padding="12,8" BorderBrush="{DynamicResource ErrorBorderBrush}" BorderThickness="2">
-        <Border.Style>
-            <Style TargetType="Border">
-                <Setter Property="Visibility" Value="Visible"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Message, ElementName=root}" Value="{x:Null}">
-                        <Setter Property="Visibility" Value="Collapsed"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Border.Style>
 
-        <StackPanel Orientation="Horizontal">
-            <TextBlock Text="⚠" FontSize="{DynamicResource FontSizeTitle}" Foreground="{DynamicResource ErrorTextBrush}"
-                       VerticalAlignment="Center" Margin="0,0,4,0"/>
-            <StackPanel>
+    <Border Padding="12,8"
+            BorderBrush="{DynamicResource ErrorBorderBrush}"
+            BorderThickness="2">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="⚠"
+                       FontSize="{DynamicResource FontSizeTitle}"
+                       Foreground="{DynamicResource ErrorTextBrush}"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+
+            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center">
+
                 <TextBlock Text="{Binding Message.Title, ElementName=root}"
                            Foreground="{DynamicResource ErrorTextBrush}"
-                           Style="{DynamicResource SectionText}"/>
+                           Style="{DynamicResource SectionText}"
+                           TextWrapping="Wrap"/>
+
                 <TextBlock Text="{Binding Message.Hint, ElementName=root}"
                            Foreground="{DynamicResource ErrorTextBrush}"
                            Style="{DynamicResource SecondaryText}"
-                           Margin="0,2,0,0"/>
+                           Margin="0,2,0,0"
+                           TextWrapping="Wrap"/>
+
             </StackPanel>
-        </StackPanel>
+        </Grid>
     </Border>
 </UserControl>

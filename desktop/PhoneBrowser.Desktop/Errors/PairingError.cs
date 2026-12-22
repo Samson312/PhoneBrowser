@@ -6,6 +6,7 @@ public enum PairingError
     Busy,
     Rejected,
     TimedOut,
+    NotFound,
     Unknown,
 }
 

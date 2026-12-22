@@ -20,6 +20,10 @@ public static partial class ErrorMessages
             "Telefon nie odpowiedział na czas",
             "Prośba o połączenie wygasła. Spróbuj jeszcze raz i od razu wybierz Akceptuj na telefonie"),
 
+        PairingError.NotFound => new(
+            "Nie widzimy jeszcze telefonu",
+            "Sprawdź, czy aplikacja na telefonie jest otwarta i czy oba urządzenia są w tej samej sieci Wi-Fi."),
+
         PairingError.Unknown => new(
             "Coś poszło nie tak",
             "Uruchom aplikację jeszcze raz i spróbuj ponownie"),
